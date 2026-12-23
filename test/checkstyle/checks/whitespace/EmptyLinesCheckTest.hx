@@ -48,6 +48,11 @@ class EmptyLinesCheckTest extends CheckTestCase<EmptyLinesCheckTests> {
 	}
 
 	@Test
+	public function testSingleEmptyLinesAroundUnindentedComment() {
+		assertNoMsg(new EmptyLinesCheck(), TEST19);
+	}
+
+	@Test
 	public function testRequireEmptyLineAfterPackage() {
 		assertMsg(new EmptyLinesCheck(), TEST8, "Empty line required after package declaration");
 		assertNoMsg(new EmptyLinesCheck(), TEST9);
@@ -227,4 +232,12 @@ enum abstract EmptyLinesCheckTests(String) to String {
 	{
 		var A = 10;
 	}";
+	var TEST19 = "
+package pack;
+
+/**
+	comments
+**/
+
+class Test {}";
 }

@@ -66,17 +66,19 @@ class EmptyLinesCheck extends LineCheckBase {
 		for (i in 0...checker.lines.length) {
 			var line = checker.lines[i];
 			var ranges = getRanges(line);
+			var isBlockCommentLine = false;
 			if (ranges.length == 1) {
 				switch (ranges[0].type) {
 					case TEXT:
 					case COMMENT(isBlock):
-						if (isBlock) continue;
+						isBlockCommentLine = isBlock;
 					case STRING(isInterpolated):
 						continue;
 				}
 			}
 
 			if (~/^\s*$/.match(line)) {
+				if (isBlockCommentLine) continue;
 				if (!inGroup) {
 					inGroup = true;
 					start = i;
@@ -91,6 +93,7 @@ class EmptyLinesCheck extends LineCheckBase {
 					inGroup = false;
 					if (end - start + 1 > max) logInfo(start);
 				}
+				if (isBlockCommentLine) continue;
 				if (requireEmptyLineAfterPackage && isLastLinePackage) {
 					log("Empty line required after package declaration", i + 1, 0, i + 1, 0);
 				}
